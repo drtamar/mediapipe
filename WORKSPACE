@@ -770,3 +770,7 @@ http_archive(
     strip_prefix = "curl-8.10.1",
     url = "https://curl.haxx.se/download/curl-8.10.1.tar.gz",
 )
+android_sdk_repository(name = "androidsdk", path = "/root/Android/Sdk")
+android_ndk_repository(name = "androidndk", api_level = 21, path = "/root/Android/Sdk/ndk-bundle/android-ndk-r28b")
+bind(name = "android/crosstool", actual = "@androidndk//:toolchain")
+register_toolchains("@androidsdk//:all", "@androidndk//:all")
